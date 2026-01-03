@@ -1,0 +1,78 @@
+# Windsurf Rules for Svelte Project
+
+## General Protocols
+
+- **Context**: This is a **Client-Side Only** SvelteKit project managed with Firebase.
+- **Server Code**: Do NOT write any server-side code. Ensure `ssr = false` in root layout.
+- **Documentation**: Before making changes, check `./rag-docs/` for official documentation of each library/package or existing markdown conversation logs.
+
+## Package Manager
+
+- **Core Tool**: `yarn`
+- **Installation**: `yarn add <package>` (or `yarn add -D <package>` for dev dependencies).
+- **Scripts**: Use `yarn build`, `yarn dev`, etc.
+
+## Import Aliases & Paths
+
+Strictly use the following aliases defined in `svelte.config.js`. Do not use relative paths (like `../../`) when an alias is available.
+
+| Alias         | Path                        | Description                     |
+| :------------ | :-------------------------- | :------------------------------ |
+| `@components` | `src/lib/components`        | General components              |
+| `@common`     | `src/lib/components/common` | Common shared components        |
+| `@ui`         | `src/lib/components/ui`     | Shadcn/UI components            |
+| `@core`       | `src/lib/components/core`   | Core logic components           |
+| `@svg`        | `src/lib/components/svg`    | SVG assets/icons                |
+| `@services`   | `src/lib/utils/services`    | Service layers (Firebase, etc.) |
+| `@utils`      | `src/lib/utils`             | General utilities               |
+| `@store`      | `src/lib/utils/store`       | State management stores         |
+| `@types`      | `src/lib/utils/types`       | TypeScript type definitions     |
+| `@hooks`      | `src/lib/utils/hooks`       | Svelte actions/hooks            |
+
+**Rule**: When importing, use the keyword alias.
+_Example_: `import Button from '@ui/button/button.svelte';`
+
+## Coding Standards
+
+### Svelte 5 & Reactivity
+
+- **Derived State**: Use `$derived(...)` for values that depend on props to avoid "captures initial value" warnings.
+  - _Incorrect_: `const double = count * 2;` (if `count` is a prop)
+  - _Correct_: `let double = $derived(count * 2);`
+- **Effect Synchronization**: Use `$effect` to sync state if absolutely necessary, but prefer derived state.
+- **Untracked Access**: Use `untrack(() => ...)` when you explicitly need to read a reactive value without creating a dependency (e.g., initializing state).
+
+### Styling & UI
+
+- **Framework**: Shadcn Svelte with Tailwind CSS.
+
+### Environment Variables
+
+- **Prefix**: `PUBLIC_` (e.g., `PUBLIC_API_KEY`).
+- **Access**: Import from `$env/static/public`.
+
+### External Libraries
+
+- **Lucide Icons**:
+  - **Import**: ALways import destructured from `@lucide/svelte`.
+  - _Incorrect_: `import Mail from 'lucide-svelte/icons/mail';`
+  - _Correct_: `import { Mail } from '@lucide/svelte';`
+- **GSAP**:
+  - **Imports**: When registering plugins (e.g. in `gsapRegister.ts`), import from `gsap/all` to avoid type definition conflicts (casing issues).
+  - **Targets**: Always perform null checks on DOM references (e.g. `if (!ref) return`) before passing them to `gsap.to()` or `gsap.from()`, as TypeScript treats uninitialized refs as potentially `undefined`.
+
+### Component Specifics
+
+- **Shadcn Slider**:
+  - If binding `value` to an array (e.g. `Bindable<number[]>`), you MUST explicitly add the prop `type="multiple"` to avoid TypeScript errors.
+
+### TypeScript Guidelines
+
+- **Async Callbacks**:
+  - If a callback expects `void` return but you use an async function, wrap the logic in a block body.
+  - _Incorrect_: `onComplete: () => goto(...)` (if `goto` returns Promise)
+  - _Correct_: `onComplete: () => { goto(...); }`
+- **Svelte 5 DOM Refs**:
+  - Declare DOM references using `$state`.
+  - _Correct_: `let containerRef = $state<HTMLDivElement>();`
+  - _Incorrect_: `let containerRef: HTMLDivElement;` (Reference will not trigger updates if used in effects without state)

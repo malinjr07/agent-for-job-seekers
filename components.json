@@ -1,27 +1,16 @@
 {
-  "$schema": "https://ui.shadcn.com/schema.json",
-  "style": "new-york",
-  "rsc": true,
-  "tsx": true,
-  "tailwind": {
-    "config": "",
-    "css": "src/styles/globals.css",
-    "baseColor": "slate",
-    "cssVariables": true,
-    "prefix": ""
-  },
-  "aliases": {
-    "components": "@shadCn/components",
-    "common": "@common/common",
-    "core": "@core/core",
-    "layouts": "@layouts/layouts",
-    "utils": "@utils/utils",
-    "ui": "@shadCn/ui",
-    "lib": "@lib/lib",
-    "hooks": "@hooks/hooks",
-    "services": "@services/services",
-    "store": "@store/store",
-    "types": "@types/types"
-  },
-  "iconLibrary": "lucide"
+	"$schema": "https://shadcn-svelte.com/schema.json",
+	"tailwind": {
+		"css": "src/styles/app.css",
+		"baseColor": "slate"
+	},
+	"aliases": {
+		"components": "@components",
+		"utils": "$lib/utils",
+		"ui": "@ui",
+		"hooks": "@utils/hooks",
+		"lib": "$lib"
+	},
+	"typescript": true,
+	"registry": "https://shadcn-svelte.com/registry"
 }

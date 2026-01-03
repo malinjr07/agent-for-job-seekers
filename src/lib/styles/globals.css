@@ -1,0 +1,29 @@
+@import 'tailwindcss';
+@import './theme.css';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+	body {
+		/* @apply font-aktiv-grotesk; */
+	}
+	* {
+		@apply scroll-smooth transition ease-linear;
+	}
+}
+
+@layer components {
+	.hasSub {
+		@apply relative;
+	}
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	body {
+		@apply bg-background text-foreground;
+	}
+}
